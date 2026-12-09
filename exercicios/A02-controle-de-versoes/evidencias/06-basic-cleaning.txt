@@ -1,0 +1,89 @@
++ set -e
+++ dirname scripts/06-basic-cleaning.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00 GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++++ dirname scripts/06-basic-cleaning.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A02-controle-de-versoes
++ preparar basic-cleaning
++ rm -rf /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/basic-cleaning
++ mkdir -p /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/basic-cleaning
++ cd /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/basic-cleaning
++ git init -q -b master
++ echo 'arquivo rastreado'
++ printf '*.log\n'
++ git add tracked.txt .gitignore
++ git commit -qm 'Initial commit'
++ echo lixo
++ mkdir -p build
++ echo saida
++ echo log
++ echo 'alteracao rastreada'
++ echo '== estado inicial =='
+== estado inicial ==
++ git status -s
+ M tracked.txt
+?? build/
+?? untracked.txt
++ git status --ignored -s
+ M tracked.txt
+?? build/
+?? untracked.txt
+!! debug.log
++ echo '== git clean -n (dry-run, nao apaga) =='
+== git clean -n (dry-run, nao apaga) ==
++ git clean -n
+Would remove untracked.txt
++ echo '== git clean -nd (inclui diretorios) =='
+== git clean -nd (inclui diretorios) ==
++ git clean -nd
+Would remove build/
+Would remove untracked.txt
++ git clean -fd
+Removing build/
+Removing untracked.txt
++ echo '== apos git clean -fd: restam rastreado alterado e ignorado =='
+== apos git clean -fd: restam rastreado alterado e ignorado ==
++ git status -s
+ M tracked.txt
++ git status --ignored -s
+ M tracked.txt
+!! debug.log
++ ls -la
+total 12
+drwxrws--- 1 root nogroup  68 Dec  9 15:03 .
+drwxrws--- 1 root nogroup 116 Dec  9 15:02 ..
+drwxrws--- 1 root nogroup 144 Dec  9 15:03 .git
+-rw-rw---- 1 root nogroup   6 Dec  9 15:02 .gitignore
+-rw-rw---- 1 root nogroup   4 Dec  9 15:02 debug.log
+-rw-rw---- 1 root nogroup  38 Dec  9 15:02 tracked.txt
++ echo '== git clean -nX (so ignorados) =='
+== git clean -nX (so ignorados) ==
++ git clean -nX
+Would remove debug.log
++ git clean -fX
+Removing debug.log
++ git restore tracked.txt
++ echo '== final =='
+== final ==
++ git log --oneline
+e165262 Initial commit
++ git status
+On branch master
+nothing to commit, working tree clean
++ ls -la
+total 8
+drwxrws--- 1 root nogroup  50 Dec  9 15:03 .
+drwxrws--- 1 root nogroup 116 Dec  9 15:02 ..
+drwxrws--- 1 root nogroup 144 Dec  9 15:03 .git
+-rw-rw---- 1 root nogroup   6 Dec  9 15:02 .gitignore
+-rw-rw---- 1 root nogroup  18 Dec  9 15:03 tracked.txt

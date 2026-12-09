@@ -1,0 +1,55 @@
+++ dirname scripts/02-ff-merge.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-12-09T12:00:00-03:00 GIT_COMMITTER_DATE=2026-12-09T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-12-09T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-12-09T12:00:00-03:00
+++ export GIT_MERGE_AUTOEDIT=no
+++ GIT_MERGE_AUTOEDIT=no
+++++ dirname scripts/02-ff-merge.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A03-controle-de-versoes
++ novo_repo ff-merge
++ rm -rf /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/ff-merge
++ mkdir -p /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/ff-merge
++ cd /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/ff-merge
++ git init -q -b master
++ echo base
++ git add file.txt
++ git commit -qm 'Initial commit'
++ git switch -c feature
+Switched to a new branch 'feature'
++ echo 'primeira alteracao'
++ git commit -qam 'First change on feature'
++ echo 'segunda alteracao'
++ git commit -qam 'Second change on feature'
++ git switch master
+Switched to branch 'master'
++ git log --oneline --graph --all --decorate
+* db18fdc (feature) Second change on feature
+* 784f682 First change on feature
+* a6995fe (HEAD -> master) Initial commit
++ git merge feature
+Updating a6995fe..db18fdc
+Fast-forward
+ file.txt | 2 ++
+ 1 file changed, 2 insertions(+)
++ git branch -d feature
+Deleted branch feature (was db18fdc).
++ cat file.txt
+base
+primeira alteracao
+segunda alteracao
++ git log --oneline --graph --all --decorate
+* db18fdc (HEAD -> master) Second change on feature
+* 784f682 First change on feature
+* a6995fe Initial commit
++ git status
+On branch master
+nothing to commit, working tree clean

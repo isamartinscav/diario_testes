@@ -1,0 +1,69 @@
+++ dirname scripts/04-merge-conflict.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-12-09T12:00:00-03:00 GIT_COMMITTER_DATE=2026-12-09T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-12-09T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-12-09T12:00:00-03:00
+++ export GIT_MERGE_AUTOEDIT=no
+++ GIT_MERGE_AUTOEDIT=no
+++++ dirname scripts/04-merge-conflict.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A03-controle-de-versoes
++ novo_repo merge-conflict
++ rm -rf /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/merge-conflict
++ mkdir -p /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/merge-conflict
++ cd /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/merge-conflict
++ git init -q -b master
++ printf 'linha 1\nversao original\nlinha 3\n'
++ git add file.txt
++ git commit -qm 'Initial commit'
++ git switch -c feature
+Switched to a new branch 'feature'
++ printf 'linha 1\nversao da feature\nlinha 3\n'
++ git commit -qam 'Change line on feature'
++ git switch master
+Switched to branch 'master'
++ printf 'linha 1\nversao do master\nlinha 3\n'
++ git commit -qam 'Change same line on master'
++ git merge feature
+Auto-merging file.txt
+CONFLICT (content): Merge conflict in file.txt
+Automatic merge failed; fix conflicts and then commit the result.
++ echo 'merge parou com conflito (esperado)'
+merge parou com conflito (esperado)
++ git status -s
+UU file.txt
++ cat file.txt
+linha 1
+<<<<<<< HEAD
+versao do master
+=======
+versao da feature
+>>>>>>> feature
+linha 3
++ printf 'linha 1\nversao do master + versao da feature (conflito resolvido)\nlinha 3\n'
++ git add file.txt
++ git commit --no-edit
+[master 3123551] Merge branch 'feature'
++ git branch -d feature
+Deleted branch feature (was c165a10).
++ cat file.txt
+linha 1
+versao do master + versao da feature (conflito resolvido)
+linha 3
++ git log --oneline --graph --all --decorate
+*   3123551 (HEAD -> master) Merge branch 'feature'
+|\  
+| * c165a10 Change line on feature
+* | 349d718 Change same line on master
+|/  
+* c910ba6 Initial commit
++ git status
+On branch master
+nothing to commit, working tree clean

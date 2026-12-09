@@ -1,0 +1,88 @@
++ set -e
+++ dirname scripts/03-git-tag.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00 GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++++ dirname scripts/03-git-tag.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A02-controle-de-versoes
++ preparar git-tag
++ rm -rf /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/git-tag
++ mkdir -p /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/git-tag
++ cd /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/git-tag
++ git init -q -b master
++ echo 'dummy content'
++ git add dummy.txt
++ git commit -qm 'dummy commit'
++ git tag dummy
++ echo 'more content'
++ git add dummy.txt
++ git commit -qm 'adding more content to dummy.txt'
++ git tag -a dummy2 -m 'don'\''t worry, be happy'
++ echo '== tags existentes =='
+== tags existentes ==
++ git tag
+dummy
+dummy2
++ git log --oneline --decorate
+6c4a175 (HEAD -> master, tag: dummy2) adding more content to dummy.txt
+f2a7858 (tag: dummy) dummy commit
++ git show-ref --tags
+f2a785889012b405fa928590cad69d6cbed4303d refs/tags/dummy
+fdee7dd17e3a40b9322960190685801c9fdb7ab3 refs/tags/dummy2
++ echo '== mensagem da tag anotada dummy2 =='
+== mensagem da tag anotada dummy2 ==
++ git for-each-ref refs/tags/dummy2 '--format=%(contents)'
+don't worry, be happy
+
++ echo '== tipos: dummy (leve) x dummy2 (anotada) =='
+== tipos: dummy (leve) x dummy2 (anotada) ==
++ git cat-file -t dummy
+commit
++ git cat-file -t dummy2
+tag
++ git show dummy --stat
+commit f2a785889012b405fa928590cad69d6cbed4303d
+Author: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Sep 16 12:00:00 2026 -0300
+
+    dummy commit
+
+ dummy.txt | 1 +
+ 1 file changed, 1 insertion(+)
++ git show dummy2 --stat
+tag dummy2
+Tagger: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Sep 16 12:00:00 2026 -0300
+
+don't worry, be happy
+
+commit 6c4a175042df4ef653bd25897899fd0ff3a8c6fd
+Author: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Sep 16 12:00:00 2026 -0300
+
+    adding more content to dummy.txt
+
+ dummy.txt | 1 +
+ 1 file changed, 1 insertion(+)
++ git tag -a v1.0 -m 'Primeira versao do exercicio'
++ echo '== final =='
+== final ==
++ git tag -n
+dummy           dummy commit
+dummy2          don't worry, be happy
+v1.0            Primeira versao do exercicio
++ git log --oneline --decorate
+6c4a175 (HEAD -> master, tag: v1.0, tag: dummy2) adding more content to dummy.txt
+f2a7858 (tag: dummy) dummy commit
++ git status
+On branch master
+nothing to commit, working tree clean

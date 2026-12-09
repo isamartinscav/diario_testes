@@ -1,0 +1,2 @@
+primeiro arquivo de texto
+alteracao em file1

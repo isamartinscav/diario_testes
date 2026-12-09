@@ -1,0 +1,69 @@
+++ dirname scripts/06-rebase-branch.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-12-09T12:00:00-03:00 GIT_COMMITTER_DATE=2026-12-09T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-12-09T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-12-09T12:00:00-03:00
+++ export GIT_MERGE_AUTOEDIT=no
+++ GIT_MERGE_AUTOEDIT=no
+++++ dirname scripts/06-rebase-branch.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A03-controle-de-versoes
++ novo_repo rebase-branch
++ rm -rf /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/rebase-branch
++ mkdir -p /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/rebase-branch
++ cd /home/hatch/workspace/exercicios-slides/A03-controle-de-versoes/repos/rebase-branch
++ git init -q -b master
++ echo base
++ git add file.txt
++ git commit -qm 'Initial commit'
++ git switch -c feature
+Switched to a new branch 'feature'
++ echo 'arquivo da feature'
++ git add feature.txt
++ git commit -qm 'Add feature.txt'
++ git switch master
+Switched to branch 'master'
++ echo 'arquivo do master'
++ git add master.txt
++ git commit -qm 'Add master.txt'
++ git log --oneline --graph --all --decorate
+* 38f1f98 (feature) Add feature.txt
+| * d871456 (HEAD -> master) Add master.txt
+|/  
+* a6995fe Initial commit
++ git switch feature
+Switched to branch 'feature'
++ git rebase master
+Rebasing (1/1)                                                                                Successfully rebased and updated refs/heads/feature.
++ git log --oneline --graph --all --decorate
+* 5606248 (HEAD -> feature) Add feature.txt
+* d871456 (master) Add master.txt
+* a6995fe Initial commit
++ git switch master
+Switched to branch 'master'
++ git merge feature
+Updating d871456..5606248
+Fast-forward
+ feature.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature.txt
++ git branch -d feature
+Deleted branch feature (was 5606248).
++ ls
+feature.txt
+file.txt
+master.txt
++ git log --oneline --graph --all --decorate
+* 5606248 (HEAD -> master) Add feature.txt
+* d871456 Add master.txt
+* a6995fe Initial commit
++ git status
+On branch master
+nothing to commit, working tree clean

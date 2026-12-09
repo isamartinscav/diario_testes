@@ -1,0 +1,92 @@
++ set -e
+++ dirname scripts/01-basic-commits.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00 GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++++ dirname scripts/01-basic-commits.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A02-controle-de-versoes
++ preparar basic-commits
++ rm -rf /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/basic-commits
++ mkdir -p /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/basic-commits
++ cd /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/basic-commits
++ git init -q -b master
++ echo '== estado inicial (repositorio vazio) =='
+== estado inicial (repositorio vazio) ==
++ git status
+On branch master
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
++ echo 'Hello, Git!'
++ echo '== apos criar greeting.txt =='
+== apos criar greeting.txt ==
++ git status -s
+?? greeting.txt
++ git add greeting.txt
++ echo '== apos git add =='
+== apos git add ==
++ git status -s
+A  greeting.txt
++ git diff --cached
+diff --git a/greeting.txt b/greeting.txt
+new file mode 100644
+index 0000000..670a245
+--- /dev/null
++++ b/greeting.txt
+@@ -0,0 +1 @@
++Hello, Git!
++ git commit -qm 'Add greeting.txt'
++ echo '== apos primeiro commit =='
+== apos primeiro commit ==
++ git status -s
++ git log --oneline
+60b895e Add greeting.txt
++ echo 'Learning basic commits.'
++ git diff
+diff --git a/greeting.txt b/greeting.txt
+index 670a245..8f88ec8 100644
+--- a/greeting.txt
++++ b/greeting.txt
+@@ -1 +1,2 @@
+ Hello, Git!
++Learning basic commits.
++ git add greeting.txt
++ git commit -qm 'Add learning note to greeting'
++ echo 'Second file.'
++ git add file2.txt
++ git commit -qm 'Add file2.txt'
++ echo '== final =='
+== final ==
++ git log --oneline --decorate
+ea49ca8 (HEAD -> master) Add file2.txt
+3eea7af Add learning note to greeting
+60b895e Add greeting.txt
++ git status
+On branch master
+nothing to commit, working tree clean
++ git show --stat HEAD
+commit ea49ca82f16fe33f23502bb581ad4f01bbc6cef1
+Author: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Sep 16 12:00:00 2026 -0300
+
+    Add file2.txt
+
+ file2.txt | 1 +
+ 1 file changed, 1 insertion(+)
++ ls -la
+total 8
+drwxrws--- 1 root nogroup  50 Dec  9 15:02 .
+drwxrws--- 1 root nogroup  26 Dec  9 15:02 ..
+drwxrws--- 1 root nogroup 144 Dec  9 15:02 .git
+-rw-rw---- 1 root nogroup  13 Dec  9 15:02 file2.txt
+-rw-rw---- 1 root nogroup  36 Dec  9 15:02 greeting.txt

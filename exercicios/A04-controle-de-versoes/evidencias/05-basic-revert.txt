@@ -1,0 +1,86 @@
++ set -e
++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
++ GIT_AUTHOR_EMAIL=isabelle@example.com
++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
++ GIT_COMMITTER_EMAIL=isabelle@example.com
++++ dirname scripts/05-basic-revert.sh
+++ cd scripts/..
+++ pwd
++ BASE=/home/hatch/workspace/exercicios-slides/A04-git-katas
++ rm -rf /home/hatch/workspace/exercicios-slides/A04-git-katas/repos/basic-revert
++ mkdir -p /home/hatch/workspace/exercicios-slides/A04-git-katas/repos/basic-revert
++ cd /home/hatch/workspace/exercicios-slides/A04-git-katas/repos/basic-revert
++ git init -q -b master
++ touch greeting.txt
++ git add greeting.txt
++ git commit -qm 'Add file greeting.txt'
++ echo supersecretpassword
++ git add credentials.txt
++ git commit -qm 'Add credentials to repository'
++ echo 'Original file content'
++ git add greeting.txt
++ git commit -qm 'Add content to greeting.txt'
++ echo 'This should have been appended to the original content, rather than overwriting it.'
++ git add greeting.txt
++ git commit -qm 'Overwrite greeting.txt'
++ echo '== inicial =='
+== inicial ==
++ git log --oneline
+151c1ad Overwrite greeting.txt
+138aa60 Add content to greeting.txt
+6bbecc5 Add credentials to repository
+d12a1b1 Add file greeting.txt
++ cat greeting.txt
+This should have been appended to the original content, rather than overwriting it.
++ ls
+credentials.txt
+greeting.txt
++ git revert --no-edit HEAD
+[master 980d443] Revert "Overwrite greeting.txt"
+ Date: Wed Dec 9 14:53:23 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ echo '== apos revert do ultimo commit (adiciona commit) =='
+== apos revert do ultimo commit (adiciona commit) ==
++ git log --oneline
+980d443 Revert "Overwrite greeting.txt"
+151c1ad Overwrite greeting.txt
+138aa60 Add content to greeting.txt
+6bbecc5 Add credentials to repository
+d12a1b1 Add file greeting.txt
++ cat greeting.txt
+Original file content
++ ls
+credentials.txt
+greeting.txt
+++ git log --format=%H '--grep=Add credentials'
++ CRED=6bbecc52e348ad76fdce8947bb9ff99e414f7119
++ git revert --no-edit 6bbecc52e348ad76fdce8947bb9ff99e414f7119
+[master 59da414] Revert "Add credentials to repository"
+ Date: Wed Dec 9 14:53:23 2026 +0000
+ 1 file changed, 1 deletion(-)
+ delete mode 100644 credentials.txt
++ echo '== apos revert das credenciais =='
+== apos revert das credenciais ==
++ git log --oneline
+59da414 Revert "Add credentials to repository"
+980d443 Revert "Overwrite greeting.txt"
+151c1ad Overwrite greeting.txt
+138aa60 Add content to greeting.txt
+6bbecc5 Add credentials to repository
+d12a1b1 Add file greeting.txt
++ ls
+greeting.txt
++ git status -s
++ echo '== git show do commit revertido (ainda no historico) =='
+== git show do commit revertido (ainda no historico) ==
++ git show --stat 6bbecc52e348ad76fdce8947bb9ff99e414f7119
+commit 6bbecc52e348ad76fdce8947bb9ff99e414f7119
+Author: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Dec 9 14:53:22 2026 +0000
+
+    Add credentials to repository
+
+ credentials.txt | 1 +
+ 1 file changed, 1 insertion(+)

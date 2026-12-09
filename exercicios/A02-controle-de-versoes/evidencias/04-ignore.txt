@@ -1,0 +1,98 @@
++ set -e
+++ dirname scripts/04-ignore.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00 GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++++ dirname scripts/04-ignore.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A02-controle-de-versoes
++ preparar ignore
++ rm -rf /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/ignore
++ mkdir -p /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/ignore
++ cd /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/ignore
++ git init -q -b master
++ echo 'conteudo inicial'
++ git add README.md
++ git commit -qm 'Initial commit'
++ touch foo.s
++ echo '== passo 3: foo.s criado, status =='
+== passo 3: foo.s criado, status ==
++ git status -s
+?? foo.s
++ echo '*.s'
++ echo '== passo 5: .gitignore com *.s, status =='
+== passo 5: .gitignore com *.s, status ==
++ git status -s
+?? .gitignore
++ git add .gitignore
++ git commit -qm 'Add .gitignore'
++ echo 'primeiro arquivo de texto'
++ git add file1.txt
++ git commit -qm 'Add file1.txt'
++ echo '*.txt'
++ echo '== passo 9: *.txt no .gitignore, status =='
+== passo 9: *.txt no .gitignore, status ==
++ git status -s
+ M .gitignore
++ echo 'alteracao em file1'
++ echo '== passo 11: file1.txt alterado (continua rastreado) =='
+== passo 11: file1.txt alterado (continua rastreado) ==
++ git status -s
+ M .gitignore
+ M file1.txt
++ echo 'segundo arquivo de texto'
++ echo '== passo 12: file2.txt novo (ignorado) =='
+== passo 12: file2.txt novo (ignorado) ==
++ git status -s
+ M .gitignore
+ M file1.txt
++ git status --ignored -s
+ M .gitignore
+ M file1.txt
+!! file2.txt
+!! foo.s
++ git rm --cached file1.txt
+rm 'file1.txt'
++ echo '== passo 14: apos git rm --cached file1.txt =='
+== passo 14: apos git rm --cached file1.txt ==
++ git status -s
+ M .gitignore
+D  file1.txt
++ ls -la
+total 16
+drwxrws--- 1 root nogroup  92 Dec  9 15:02 .
+drwxrws--- 1 root nogroup  78 Dec  9 15:02 ..
+drwxrws--- 1 root nogroup 144 Dec  9 15:02 .git
+-rw-rw---- 1 root nogroup  10 Dec  9 15:02 .gitignore
+-rw-rw---- 1 root nogroup  17 Dec  9 15:02 README.md
+-rw-rw---- 1 root nogroup  45 Dec  9 15:02 file1.txt
+-rw-rw---- 1 root nogroup  25 Dec  9 15:02 file2.txt
+-rw-rw---- 1 root nogroup   0 Dec  9 15:02 foo.s
++ echo '== final =='
+== final ==
++ git log --oneline
+5d5f32b Add file1.txt
+170a30f Add .gitignore
+95b648d Initial commit
++ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	deleted:    file1.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+
++ cat .gitignore
+*.s
+*.txt

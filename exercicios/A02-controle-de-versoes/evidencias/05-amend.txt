@@ -1,0 +1,59 @@
++ set -e
+++ dirname scripts/05-amend.sh
++ source scripts/comum.sh
+++ export 'GIT_AUTHOR_NAME=Isabelle Martins Cavalcante' GIT_AUTHOR_EMAIL=isabelle@example.com
+++ GIT_AUTHOR_NAME='Isabelle Martins Cavalcante'
+++ GIT_AUTHOR_EMAIL=isabelle@example.com
+++ export 'GIT_COMMITTER_NAME=Isabelle Martins Cavalcante' GIT_COMMITTER_EMAIL=isabelle@example.com
+++ GIT_COMMITTER_NAME='Isabelle Martins Cavalcante'
+++ GIT_COMMITTER_EMAIL=isabelle@example.com
+++ export GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00 GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++ GIT_AUTHOR_DATE=2026-09-16T12:00:00-03:00
+++ GIT_COMMITTER_DATE=2026-09-16T12:00:00-03:00
+++++ dirname scripts/05-amend.sh
++++ cd scripts/..
++++ pwd
+++ BASE=/home/hatch/workspace/exercicios-slides/A02-controle-de-versoes
++ preparar amend
++ rm -rf /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/amend
++ mkdir -p /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/amend
++ cd /home/hatch/workspace/exercicios-slides/A02-controle-de-versoes/repos/amend
++ git init -q -b master
++ echo foo
++ echo bar
++ git add foo.txt
++ git commit -qm 'Add foo'
++ echo '== estado inicial: bar.txt esquecido fora do commit =='
+== estado inicial: bar.txt esquecido fora do commit ==
++ git status -s
+?? bar.txt
++ git log --oneline
+07c4883 Add foo
++ git show --stat HEAD
+commit 07c48839b10984c920a82b3e3f374e5941e3b35b
+Author: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Sep 16 12:00:00 2026 -0300
+
+    Add foo
+
+ foo.txt | 1 +
+ 1 file changed, 1 insertion(+)
++ git add bar.txt
++ git commit --amend -qm 'Add foo and bar'
++ echo '== final: um unico commit com os dois arquivos =='
+== final: um unico commit com os dois arquivos ==
++ git log --oneline
+04abc3f Add foo and bar
++ git show --stat HEAD
+commit 04abc3f400f8cd9fc38ae93b5e028d74c7baa107
+Author: Isabelle Martins Cavalcante <isabelle@example.com>
+Date:   Wed Sep 16 12:00:00 2026 -0300
+
+    Add foo and bar
+
+ bar.txt | 1 +
+ foo.txt | 1 +
+ 2 files changed, 2 insertions(+)
++ git status
+On branch master
+nothing to commit, working tree clean
